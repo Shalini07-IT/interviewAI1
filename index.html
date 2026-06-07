@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview & English Practice Hub</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ── SCROLL TO TOP ── -->
+  <button id="scrollTopBtn" class="scroll-top" aria-label="Scroll to top">↑</button>
+
+  <!-- ── NAV ── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="brand-dot"></span>
+      <span>PracticeHub</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home"       class="nav-link active">Home</a></li>
+      <li><a href="#interview"  class="nav-link">Interview</a></li>
+      <li><a href="#speaking"   class="nav-link">Speaking</a></li>
+      <li><a href="#vocabulary" class="nav-link">Vocabulary</a></li>
+      <li><a href="#progress"   class="nav-link">Progress</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">
+        <span class="theme-icon">☀️</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+       SECTION 1 — HOME / HERO
+  ══════════════════════════════════════ -->
+  <section id="home" class="hero-section">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+
+    <div class="hero-content">
+      <div class="badge-pill">🚀 Your daily practice companion</div>
+      <h1 class="hero-title">
+        Improve Your<br/>
+        <span class="gradient-text">Interview Skills</span><br/>
+        &amp; English Communication
+      </h1>
+      <p class="hero-sub">
+        Master every interview question, build rich vocabulary, sharpen your
+        speaking — all in one focused workspace designed for real growth.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#interview" class="btn btn-primary">Start Practicing</a>
+        <a href="#progress"  class="btn btn-ghost">View Progress</a>
+      </div>
+
+      <!-- Motivational quote card -->
+      <div class="quote-card glass-card" id="quoteCard">
+        <span class="quote-mark">"</span>
+        <p id="quoteText">Loading inspiration…</p>
+        <small id="quoteAuthor"></small>
+        <button class="btn-icon" id="newQuoteBtn" title="New quote">↻</button>
+      </div>
+
+      <!-- Daily challenge -->
+      <div class="challenge-card glass-card">
+        <div class="challenge-label">🔥 Daily Challenge</div>
+        <p id="dailyChallenge">Loading today's challenge…</p>
+      </div>
+    </div>
+
+    <!-- Stat ticker -->
+    <div class="stat-ticker">
+      <div class="ticker-items">
+        <span>📚 500+ Vocabulary Words</span>
+        <span>💬 120+ Interview Questions</span>
+        <span>🗣 30+ Speaking Topics</span>
+        <span>⚡ Dark Mode Ready</span>
+        <span>💾 Auto-Save Progress</span>
+        <span>📚 500+ Vocabulary Words</span>
+        <span>💬 120+ Interview Questions</span>
+        <span>🗣 30+ Speaking Topics</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 2 — INTERVIEW PRACTICE
+  ══════════════════════════════════════ -->
+  <section id="interview" class="section">
+    <div class="section-header">
+      <div class="section-number">01</div>
+      <div>
+        <h2 class="section-title">Interview Practice</h2>
+        <p class="section-desc">Choose a category, answer the question, and save your response.</p>
+      </div>
+    </div>
+
+    <!-- Category tabs -->
+    <div class="tab-row" id="interviewTabs">
+      <button class="tab active" data-cat="hr">HR Interview</button>
+      <button class="tab" data-cat="technical">Technical</button>
+      <button class="tab" data-cat="behavioral">Behavioral</button>
+    </div>
+
+    <div class="practice-layout">
+      <!-- Question card -->
+      <div class="question-card glass-card">
+        <div class="q-label">Question</div>
+        <p class="q-text" id="questionText">Click "Random Question" to begin.</p>
+        <div class="q-actions">
+          <button class="btn btn-primary" id="randomQBtn">🎲 Random Question</button>
+          <span class="q-counter" id="qCounter"></span>
+        </div>
+      </div>
+
+      <!-- Answer area -->
+      <div class="answer-area glass-card">
+        <label class="field-label" for="answerInput">Your Answer</label>
+        <textarea id="answerInput" class="text-field" rows="6" placeholder="Type your answer here… Think aloud, structure your thoughts."></textarea>
+        <div class="field-actions">
+          <button class="btn btn-primary" id="saveAnswerBtn">💾 Save Answer</button>
+          <button class="btn btn-ghost"   id="clearAnswerBtn">Clear</button>
+        </div>
+        <div id="savedAnswersList" class="saved-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 3 — ENGLISH SPEAKING PRACTICE
+  ══════════════════════════════════════ -->
+  <section id="speaking" class="section alt-section">
+    <div class="section-header">
+      <div class="section-number">02</div>
+      <div>
+        <h2 class="section-title">Speaking Practice</h2>
+        <p class="section-desc">Pick a topic, note your key ideas, and practice speaking aloud.</p>
+      </div>
+    </div>
+
+    <div class="speaking-grid">
+      <!-- Topic display -->
+      <div class="topic-card glass-card">
+        <div class="topic-tag" id="topicTag">Daily Topic</div>
+        <h3 class="topic-title" id="topicTitle">Press the button to get a speaking topic.</h3>
+        <p class="topic-tip" id="topicTip"></p>
+        <button class="btn btn-primary" id="randomTopicBtn">🎲 Random Topic</button>
+      </div>
+
+      <!-- Topics grid -->
+      <div class="topics-scroll" id="topicsGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Notes area -->
+    <div class="answer-area glass-card" style="margin-top:2rem;">
+      <label class="field-label" for="speakingNotes">Practice Notes</label>
+      <textarea id="speakingNotes" class="text-field" rows="5" placeholder="Jot down key points, phrases, or bullet notes before you speak…"></textarea>
+      <div class="field-actions">
+        <button class="btn btn-primary" id="saveSpeakingBtn">💾 Save Notes</button>
+        <button class="btn btn-ghost"   id="clearSpeakingBtn">Clear</button>
+      </div>
+      <div id="savedSpeakingList" class="saved-list"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 4 — VOCABULARY BUILDER
+  ══════════════════════════════════════ -->
+  <section id="vocabulary" class="section">
+    <div class="section-header">
+      <div class="section-number">03</div>
+      <div>
+        <h2 class="section-title">Vocabulary Builder</h2>
+        <p class="section-desc">Expand your word bank. Search, filter, and study every card.</p>
+      </div>
+    </div>
+
+    <!-- Search & filter -->
+    <div class="vocab-controls glass-card">
+      <input type="text" id="vocabSearch" class="search-input" placeholder="🔍  Search words or meanings…" />
+      <div class="filter-pills" id="vocabFilters">
+        <button class="pill active" data-filter="all">All</button>
+        <button class="pill" data-filter="business">Business</button>
+        <button class="pill" data-filter="academic">Academic</button>
+        <button class="pill" data-filter="everyday">Everyday</button>
+        <button class="pill" data-filter="advanced">Advanced</button>
+      </div>
+    </div>
+
+    <div class="vocab-grid" id="vocabGrid">
+      <!-- Cards rendered by JS -->
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 5 — PROGRESS DASHBOARD
+  ══════════════════════════════════════ -->
+  <section id="progress" class="section alt-section">
+    <div class="section-header">
+      <div class="section-number">04</div>
+      <div>
+        <h2 class="section-title">Progress Dashboard</h2>
+        <p class="section-desc">Track everything you've saved and celebrate your growth.</p>
+      </div>
+    </div>
+
+    <div class="progress-grid">
+      <div class="stat-card glass-card">
+        <div class="stat-icon">💬</div>
+        <div class="stat-value" id="statAnswers">0</div>
+        <div class="stat-label">Interview Answers Saved</div>
+      </div>
+      <div class="stat-card glass-card">
+        <div class="stat-icon">🗣</div>
+        <div class="stat-value" id="statNotes">0</div>
+        <div class="stat-label">Speaking Notes Saved</div>
+      </div>
+      <div class="stat-card glass-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-value" id="statStreak">0</div>
+        <div class="stat-label">Day Streak</div>
+      </div>
+      <div class="stat-card glass-card">
+        <div class="stat-icon">⏱</div>
+        <div class="stat-value" id="statSession">0 min</div>
+        <div class="stat-label">Session Time</div>
+      </div>
+    </div>
+
+    <!-- Recent activity -->
+    <div class="glass-card" style="margin-top:2rem;padding:2rem;">
+      <h3 class="activity-title">Recent Activity</h3>
+      <div id="activityFeed" class="activity-feed">
+        <p class="empty-state">No activity yet — start practicing!</p>
+      </div>
+    </div>
+
+    <!-- Reset -->
+    <div style="text-align:center;margin-top:2rem;">
+      <button class="btn btn-danger" id="resetAllBtn">🗑 Reset All Data</button>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <p>Built with ❤️ for learners everywhere · <strong>PracticeHub</strong></p>
+    <p class="footer-sub">All data stored locally in your browser. Nothing leaves your device.</p>
+  </footer>
+
+  <!-- ── TOAST ── -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <!-- ── CONFIRM MODAL ── -->
+  <div id="confirmModal" class="modal-overlay hidden">
+    <div class="modal-box glass-card">
+      <h3>Reset all data?</h3>
+      <p>This will permanently delete all saved answers, notes, and settings.</p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="confirmReset">Yes, reset</button>
+        <button class="btn btn-ghost"  id="cancelReset">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
